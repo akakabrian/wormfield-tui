@@ -40,6 +40,11 @@ class FieldView(Widget):
         self._matrix_cache: (
             tuple[tuple, list[list[tuple[str, Style]]]] | None
         ) = None
+        # Pre-compose grass-on-bg styles once; Style.__add__ allocates a
+        # fresh instance each call, which fragments `is`-based run merging
+        # in render_line and costs allocations on the hot paint path.
+        self._grass_on_field = sprites.GRASS_STYLE + sprites.FIELD_BG
+        self._grass_on_zone = sprites.GRASS_STYLE + sprites.ZONE_BG
 
     def field_pixel_size(self) -> tuple[int, int]:
         return FIELD_W, FIELD_H
@@ -54,12 +59,11 @@ class FieldView(Widget):
     def _field_background(self, x: int, y: int) -> tuple[str, Style]:
         """Background glyph/style for an empty cell. Player zone is a
         slightly different shade; grass speckle scatters across both."""
-        bg = sprites.ZONE_BG if y >= PLAYER_ZONE_Y0 else sprites.FIELD_BG
+        in_zone = y >= PLAYER_ZONE_Y0
         if sprites.grass_at(x, y):
-            # compose grass fg onto the zone bg
-            style = sprites.GRASS_STYLE + bg
+            style = self._grass_on_zone if in_zone else self._grass_on_field
             return sprites.GRASS_GLYPH, style
-        return sprites.FIELD_BG_BLANK, bg
+        return sprites.FIELD_BG_BLANK, sprites.ZONE_BG if in_zone else sprites.FIELD_BG
 
     def _build_field_matrix(self) -> list[list[tuple[str, Style]]]:
         W, H = FIELD_W, FIELD_H

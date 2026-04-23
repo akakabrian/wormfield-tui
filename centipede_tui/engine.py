@@ -469,15 +469,19 @@ class Engine:
         # Drop a mushroom where the segment died.
         self._add_mushroom_if_empty(seg.x, seg.y)
 
-        # Rebuild the centipede into 0, 1, or 2 chains.
-        alive_chain = [s for s in centi.segments if s.alive]
-        if not alive_chain:
+        # Split at the killed segment. Use identity (not equality) because
+        # two segments can share identical field values. The two halves
+        # become independent chains.
+        idx = next(
+            (i for i, s in enumerate(centi.segments) if s is seg),
+            -1,
+        )
+        if idx < 0:
             return
-
-        # Split at the killed index. The two halves become independent.
-        idx = centi.segments.index(seg)
         front = [s for s in centi.segments[:idx] if s.alive]
         back = [s for s in centi.segments[idx + 1:] if s.alive]
+        if not front and not back:
+            return
 
         new_centis: list[Centipede] = []
         period = max(2, CENTI_BASE_PERIOD - (self.wave - 1))
