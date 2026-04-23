@@ -1,0 +1,18 @@
+[project]
+name = "centipede-tui"
+version = "0.1.0"
+description = "Terminal Centipede with Textual — clean-room tribute to Atari's 1981 classic"
+requires-python = ">=3.10"
+dependencies = [
+    "textual>=0.80,<10",
+]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["centipede_tui"]
+
+[tool.setuptools.package-data]
+centipede_tui = ["tui.tcss"]
