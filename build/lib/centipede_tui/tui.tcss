@@ -1,0 +1,107 @@
+/* centipede-tui — near-black forest background, green chrome. */
+
+Screen {
+    background: #07100a;
+    color: #d0e0d0;
+}
+
+#body {
+    height: 1fr;
+}
+
+#field-col {
+    width: 3fr;
+    height: 1fr;
+}
+
+#side {
+    width: 1fr;
+    min-width: 22;
+    height: 1fr;
+}
+
+FieldView {
+    height: 1fr;
+    border: round #3a703a;
+    border-title-color: #9cffaa;
+    border-title-style: bold;
+    background: #05080a;
+}
+
+StatusPanel {
+    height: 1fr;
+    border: round #3a703a;
+    border-title-color: #9cffaa;
+    border-title-style: bold;
+    padding: 0 1;
+    background: #0a140e;
+}
+
+#flash-bar {
+    height: 1;
+    padding: 0 1;
+    background: #12181a;
+    color: #9cffaa;
+}
+
+Header {
+    background: #12181a;
+    color: #9cffaa;
+    text-style: bold;
+}
+
+Footer {
+    background: #12181a;
+    color: #5a9070;
+}
+
+Footer > .footer--key {
+    background: #1c3a24;
+    color: #9cffaa;
+    text-style: bold;
+}
+
+HelpScreen {
+    align: center middle;
+}
+
+#help-body {
+    width: 62;
+    height: auto;
+    padding: 1 3;
+    border: round #9cffaa;
+    background: #0a140e;
+}
+
+PauseScreen {
+    align: center middle;
+}
+
+#pause-body {
+    width: 32;
+    height: auto;
+    padding: 1 3;
+    border: round #9cffaa;
+    background: #0a140e;
+}
+
+#pause-content {
+    content-align: center middle;
+    height: auto;
+}
+
+GameOverScreen {
+    align: center middle;
+}
+
+#gameover-body {
+    width: 48;
+    height: auto;
+    padding: 1 3;
+    border: round #e05a5a;
+    background: #14080c;
+}
+
+#gameover-content {
+    height: auto;
+}

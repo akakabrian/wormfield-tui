@@ -420,6 +420,42 @@ class CentipedeApp(App):
         )
 
 
+# ---- RL hooks ----------------------------------------------------------
+
+from . import rl_hooks as _rl_hooks  # noqa: E402
+
+
+def _app_game_state_vector(self):
+    return _rl_hooks.state_vector(self.engine)
+
+
+def _app_game_reward(self, prev_score: int, prev_alive: bool) -> float:
+    # Base TUIGymEnv calls with (prev_score, prev_alive); we track lives
+    # via a cached snapshot on the app.
+    prev_lives = getattr(self, "_rl_prev_lives", self.engine.lives)
+    prev_go = getattr(self, "_rl_prev_game_over", False)
+    r = _rl_hooks.compute_reward(prev_score, prev_lives, prev_go, self.engine)
+    self._rl_prev_lives = self.engine.lives
+    self._rl_prev_game_over = self.engine.game_over
+    return r
+
+
+def _app_is_terminal(self) -> bool:
+    return _rl_hooks.is_terminal(self.engine)
+
+
+def _app_reset_game(self) -> None:
+    self.engine.restart()
+    self._rl_prev_lives = self.engine.lives
+    self._rl_prev_game_over = False
+
+
+CentipedeApp.game_state_vector = _app_game_state_vector
+CentipedeApp.game_reward = _app_game_reward
+CentipedeApp.is_terminal = _app_is_terminal
+CentipedeApp.reset_game = _app_reset_game
+
+
 def run() -> None:
     app = CentipedeApp()
     try:
