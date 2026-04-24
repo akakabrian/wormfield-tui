@@ -1,4 +1,7 @@
 # wormfield-tui
+
+> Inspired by Centipede (1981, Atari). Trademarks belong to their respective owners. Unaffiliated fan project.
+
 Fire. Split. Survive.
 
 ![Hero](screenshots/hero.svg)
