@@ -1,4 +1,4 @@
-"""Optional synth sounds for centipede-tui.
+"""Optional synth sounds for wormfield-tui.
 
 Same pattern as space-invaders-tui: stdlib ``wave`` synth, fire-and-
 forget ``paplay`` / ``aplay`` / ``afplay``, per-sound 80 ms debounce.
@@ -26,7 +26,7 @@ for _cmd in ("paplay", "aplay", "afplay"):
 
 def _runtime_dir() -> Path:
     base = os.environ.get("XDG_RUNTIME_DIR") or os.environ.get("TMPDIR") or "/tmp"
-    d = Path(base) / "centipede-tui-sounds"
+    d = Path(base) / "wormfield-tui-sounds"
     d.mkdir(parents=True, exist_ok=True)
     return d
 

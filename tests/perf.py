@@ -1,4 +1,4 @@
-"""Perf benchmarks for centipede-tui."""
+"""Perf benchmarks for wormfield-tui."""
 from __future__ import annotations
 
 import asyncio
@@ -9,8 +9,8 @@ import time
 
 os.environ["XDG_DATA_HOME"] = tempfile.mkdtemp(prefix="centipede-perf-")
 
-from centipede_tui.app import CentipedeApp  # noqa: E402
-from centipede_tui.engine import Engine  # noqa: E402
+from wormfield_tui.app import CentipedeApp  # noqa: E402
+from wormfield_tui.engine import Engine  # noqa: E402
 
 
 def _time_it(fn, iters: int) -> tuple[float, float]:
@@ -55,7 +55,7 @@ async def bench_render_line() -> None:
 
 
 def main() -> None:
-    print("centipede-tui perf baseline")
+    print("wormfield-tui perf baseline")
     print("-" * 40)
     bench_engine_tick()
     bench_snapshot()

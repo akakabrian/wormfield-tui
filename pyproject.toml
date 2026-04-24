@@ -1,5 +1,5 @@
 [project]
-name = "centipede-tui"
+name = "wormfield-tui"
 version = "0.1.0"
 description = "Terminal Centipede with Textual — clean-room tribute to Atari's 1981 classic"
 requires-python = ">=3.10"
@@ -12,7 +12,7 @@ requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["centipede_tui"]
+packages = ["wormfield_tui"]
 
 [tool.setuptools.package-data]
-centipede_tui = ["tui.tcss"]
+wormfield_tui = ["tui.tcss"]

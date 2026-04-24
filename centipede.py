@@ -3,11 +3,11 @@ from __future__ import annotations
 
 import argparse
 
-from centipede_tui.app import run
+from wormfield_tui.app import run
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(prog="centipede-tui")
+    p = argparse.ArgumentParser(prog="wormfield-tui")
     p.parse_args()
     run()
 

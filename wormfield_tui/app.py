@@ -1,4 +1,4 @@
-"""Textual app for centipede-tui."""
+"""Textual app for wormfield-tui."""
 from __future__ import annotations
 
 from rich.segment import Segment

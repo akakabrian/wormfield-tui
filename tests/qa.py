@@ -17,8 +17,8 @@ from typing import Awaitable, Callable
 import tempfile as _tempfile
 os.environ["XDG_DATA_HOME"] = _tempfile.mkdtemp(prefix="centipede-qa-")
 
-from centipede_tui.app import CentipedeApp  # noqa: E402
-from centipede_tui.engine import (  # noqa: E402
+from wormfield_tui.app import CentipedeApp  # noqa: E402
+from wormfield_tui.engine import (  # noqa: E402
     Bullet,
     Engine,
     FIELD_H,
@@ -30,7 +30,7 @@ from centipede_tui.engine import (  # noqa: E402
     Segment,
     Spider,
 )
-from centipede_tui import state as state_mod  # noqa: E402
+from wormfield_tui import state as state_mod  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "out"
 OUT.mkdir(exist_ok=True)
@@ -394,7 +394,7 @@ async def s_pause_halts_sim(app, pilot):
 
 
 async def s_help_screen_opens(app, pilot):
-    from centipede_tui.screens import HelpScreen
+    from wormfield_tui.screens import HelpScreen
     await pilot.press("question_mark")
     await pilot.pause()
     assert isinstance(app.screen, HelpScreen)
@@ -404,7 +404,7 @@ async def s_help_screen_opens(app, pilot):
 
 
 async def s_gameover_screen_appears(app, pilot):
-    from centipede_tui.screens import GameOverScreen
+    from wormfield_tui.screens import GameOverScreen
     app.engine.lives = 1
     app.engine.respawn_ticks = 0
     app.engine.spider = Spider(
@@ -437,7 +437,7 @@ async def s_high_score_persists(app, pilot):
 
 
 async def s_field_renders_player(app, pilot):
-    from centipede_tui.sprites import PLAYER_GLYPH
+    from wormfield_tui.sprites import PLAYER_GLYPH
     app.field_view.refresh()
     await pilot.pause()
     found = False
@@ -458,7 +458,7 @@ async def s_field_renders_centipede(app, pilot):
         strip = app.field_view.render_line(sy)
         for seg in list(strip):
             glyphs.update(seg.text)
-    from centipede_tui import sprites
+    from wormfield_tui import sprites
     expected = set(sprites.HEAD_FRAMES) | set(sprites.BODY_FRAMES)
     assert glyphs & expected, f"no centipede glyphs rendered (got: {glyphs})"
 
@@ -486,7 +486,7 @@ async def s_bonus_life_awarded(app, pilot):
 
 
 async def s_sound_toggle_roundtrip(app, pilot):
-    from centipede_tui.sounds import Sounds
+    from wormfield_tui.sounds import Sounds
     s = Sounds(enabled=False)
     assert not s.enabled
     calls: list[str] = []

@@ -25,8 +25,8 @@ from pathlib import Path
 # Redirect persistence to a temp dir — don't clobber real state.
 os.environ["XDG_DATA_HOME"] = tempfile.mkdtemp(prefix="centipede-playtest-")
 
-from centipede_tui.app import CentipedeApp  # noqa: E402
-from centipede_tui.engine import Bullet, STARTING_SEGMENTS  # noqa: E402
+from wormfield_tui.app import CentipedeApp  # noqa: E402
+from wormfield_tui.engine import Bullet, STARTING_SEGMENTS  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "out"
 OUT.mkdir(exist_ok=True)
@@ -116,7 +116,7 @@ async def play(app: CentipedeApp, pilot) -> None:
         f"ticks advanced while paused: {tick_before} → {e.tick_count}"
 
     # --- resume (priority-app `p` dismisses the modal) ----------------
-    from centipede_tui.screens import PauseScreen
+    from wormfield_tui.screens import PauseScreen
     assert isinstance(app.screen, PauseScreen), \
         f"expected PauseScreen, got {type(app.screen).__name__}"
     await pilot.press("p")

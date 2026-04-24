@@ -1,6 +1,6 @@
 """Persistence — high score + sound toggle.
 
-Stored in `$XDG_DATA_HOME/centipede-tui/state.json`.
+Stored in `$XDG_DATA_HOME/wormfield-tui/state.json`.
 """
 from __future__ import annotations
 
@@ -13,8 +13,8 @@ from typing import Any
 def _data_dir() -> Path:
     base = os.environ.get("XDG_DATA_HOME")
     if base:
-        return Path(base) / "centipede-tui"
-    return Path.home() / ".local" / "share" / "centipede-tui"
+        return Path(base) / "wormfield-tui"
+    return Path.home() / ".local" / "share" / "wormfield-tui"
 
 
 def _state_path() -> Path:

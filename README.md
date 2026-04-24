@@ -1,4 +1,4 @@
-# centipede-tui
+# wormfield-tui
 Fire. Split. Survive.
 
 ![Hero](screenshots/hero.svg)
@@ -15,8 +15,8 @@ Twelve segments of insect descend the mushroom forest. Shoot a joint — it spli
 
 ## Install & Run
 ```bash
-git clone https://github.com/akakabrian/centipede-tui
-cd centipede-tui
+git clone https://github.com/akakabrian/wormfield-tui
+cd wormfield-tui
 make
 make run
 ```

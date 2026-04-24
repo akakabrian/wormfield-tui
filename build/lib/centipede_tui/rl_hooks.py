@@ -1,4 +1,4 @@
-"""RL exposure hooks for centipede-tui.
+"""RL exposure hooks for wormfield-tui.
 
 Provides a headless adapter + state vector / reward / terminal helpers
 so tui-rl can train on the centipede engine without Textual overhead.

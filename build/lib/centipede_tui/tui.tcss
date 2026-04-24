@@ -1,4 +1,4 @@
-/* centipede-tui — near-black forest background, green chrome. */
+/* wormfield-tui — near-black forest background, green chrome. */
 
 Screen {
     background: #07100a;

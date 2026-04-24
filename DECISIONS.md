@@ -1,4 +1,4 @@
-# centipede-tui — Design Decisions
+# wormfield-tui — Design Decisions
 
 Clean-room terminal port of Atari's 1981 arcade classic **Centipede**
 (Dona Bailey / Ed Logg). Part of the `tui-games` batch. Records the
@@ -163,7 +163,7 @@ Either:
 
 ## 10. Persistence
 
-Stored in `$XDG_DATA_HOME/centipede-tui/state.json`:
+Stored in `$XDG_DATA_HOME/wormfield-tui/state.json`:
 
     {
       "high_score": 45600,
@@ -192,7 +192,7 @@ modal has explicit `n` = new game, `q` = quit.
 ## 12. Stage-7 phases implemented vs skipped
 
 Following the `tui-game-build` skill's phased polish. For
-centipede-tui we landed:
+wormfield-tui we landed:
 
 * **Phase A (UI beauty)** — per-entity 2-frame animation (centipede
   segments alternate body glyphs, mushrooms shift shading on HP
@@ -217,6 +217,6 @@ Skipped with rationale:
 
 ## 13. Reference layout match
 
-Package name `centipede_tui`. Files modeled on space-invaders-tui's
+Package name `wormfield_tui`. Files modeled on space-invaders-tui's
 tick-driven engine + 2048-tui's app / tiles / screens / sounds split.
 Tests: `qa.py` with Pilot scenarios, `perf.py` with bench targets.

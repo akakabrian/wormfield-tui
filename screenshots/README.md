@@ -1,4 +1,4 @@
-# centipede-tui screenshots
+# wormfield-tui screenshots
 
 ![hero](hero.svg)
 

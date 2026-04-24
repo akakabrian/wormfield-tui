@@ -1,4 +1,4 @@
-"""Sprites + pre-parsed styles for centipede-tui.
+"""Sprites + pre-parsed styles for wormfield-tui.
 
 Every entity renders as a single terminal cell. Styles are parsed once
 at import time (Style.parse is measurable per-cell on the hot path).
